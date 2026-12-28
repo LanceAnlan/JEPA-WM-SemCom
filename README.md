@@ -100,15 +100,7 @@ python main.py --dataset v2x
 python main.py --mode test --dataset uav5 --nodes 5
 ```
 
-A CUDA GPU with 8 GB of memory is sufficient. On Windows, install the CUDA build of [PyTorch](https://pytorch.org/get-started/locally/) first.
-
-| File | Content |
-|---|---|
-| `main.py` | entry point and settings |
-| `train.py` | training, validation, and test |
-| `modules.py` | encoder, channel, digital and analog layers, world model |
-| `dataset.py` | download and loading of the datasets |
-| `utils.py` | geometry, losses, and metrics |
+A CUDA GPU with 8 GB of memory is sufficient.
 
 ## Datasets
 
