@@ -21,7 +21,7 @@
   <a href="#citation">Citation</a>
 </p>
 
-<p align="center"><img src="assets/paris_flight.gif" width="97%" alt="3D semantic segmentation along the Champs-Élysées"></p>
+<p align="center"><img src="assets/paris_flight.gif" width="97%" alt="Five UAVs segment the Place de l'Étoile in 3D"></p>
 
 ## Overview
 
@@ -42,11 +42,11 @@ We place a probabilistic 3D JEPA world model at the fusion center and decode wit
 ### Digital twin of Paris
 
 <p align="center">
-  <img src="assets/paris_orbit.gif" width="48.5%" alt="3D semantic segmentation around the Arc de Triomphe">
-  <img src="assets/paris_street.gif" width="48.5%" alt="3D semantic segmentation at street level">
+  <img src="assets/paris_orbit.gif" width="48.5%" alt="Five UAVs over the Place de l'Étoile">
+  <img src="assets/paris_street.gif" width="48.5%" alt="Approach to the Arc de Triomphe with moving traffic">
 </p>
 
-Five UAVs observe Paris with RGB cameras and LiDAR, and the fusion center segments the whole avenue in 3D from the received semantics. The digital twin is built on NVIDIA Sionna RT and models off-the-shelf hardware: an Ouster OS1 LiDAR, a global-shutter RGB camera, an NVIDIA Jetson Orin NX, and a USRP B205mini-i radio on each UAV, and a USRP B210 at the edge server.
+Five UAVs fly in a cross formation over the Place de l'Étoile in Paris with RGB cameras and LiDAR. The fusion center segments the square, its twelve avenues, and the moving traffic in 3D from the received semantics. The digital twin is built on NVIDIA Sionna RT and models off-the-shelf hardware: an Ouster OS1 LiDAR, a wide-angle RGB camera, an NVIDIA Jetson Orin NX, and a USRP B205mini-i radio on each UAV, and a USRP B210 at the edge server.
 
 ### Interactive viewer
 
@@ -66,23 +66,24 @@ P_{\mathrm{e}}=\frac{1}{\pi}\int_{0}^{\pi/2}\underbrace{\exp\left(-\frac{\rho_{\
 
 where $`\rho_{\mathrm{p}}`$ and $`\rho_{\mathrm{m}}`$ denote the equivalent SNRs of the prior and of each measurement, respectively.
 
-<img src="assets/diversity.png" width="40%" align="right" alt="Error probability with and without the world-model prior">
-
 - Each measurement acts as a Rayleigh-faded branch and provides one order of diversity.
 - The world-model prior acts as a branch with a constant SNR, which is independent of fading.
 - The prior reduces the error probability by a factor of at least $`e^{\rho_{\mathrm{p}}}`$ at any SNR and consumes no channel use.
 - The analysis determines the fusion rule and the feedback metric, and a closed-form MMSE distortion determines the JEPA training criterion.
 
-<br clear="right">
-
 ### System
 
 <p align="center"><img src="assets/framework.png" width="97%" alt="Framework"></p>
 
+<img src="assets/jepa.png" width="44%" align="right" alt="JEPA predictor">
+
 1. **Node.** An RGB-D encoder outputs a class decision and a JEPA latent for each token.
 2. **Digital layer.** The decisions are Slepian–Wolf coded and decoded with the world-model posterior.
 3. **Analog layer.** The latents are measured in the discriminant subspace and recovered with the JEPA prediction as the prior.
-4. **World model.** The center updates Gaussian voxel states in information form and feeds back the posterior error probability, which allocates the measurements and orders the decisions of the next frame.
+4. **JEPA predictor.** The center predicts the distribution of each latent from the multi-scale 3D context of the world state and the view of the node.
+5. **World model.** The center updates Gaussian voxel states in information form and feeds back the posterior error probability, which allocates the measurements and orders the decisions of the next frame.
+
+<br clear="right">
 
 ## Getting Started
 
